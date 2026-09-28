@@ -1,263 +1,106 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-import 'package:my_portfolio/utils/constants.dart';
-import 'package:video_player/video_player.dart';
+import 'package:my_portfolio/utils/site_config.dart';
+import 'package:my_portfolio/widgets/section_header.dart';
 
 class ExperienceSection extends StatelessWidget {
   const ExperienceSection({super.key});
 
+  static const _roles = [
+    {
+      'role': 'Senior Software Engineer (App Team)',
+      'co': 'Eyewa',
+      'period': 'Flagship eyewear app · 500,000+ downloads · app team (no backend)',
+      'points': [
+        'Built the Virtual Try-On (VTO) experience with ARCore (Android) and ARKit (iOS) — customers try on eyewear digitally with high precision.',
+        'Custom rendering and performance optimization for real-time, cross-platform try-on.',
+        'Native bridging: custom plugins and SDK modules in Swift and Kotlin via Platform Channels.',
+        'Stability: modular refactor of the app layer plus Crashlytics-driven triage and profiling.',
+      ],
+    },
+    {
+      'role': 'Senior Software Engineer',
+      'co': 'DeyChop',
+      'period': 'Full-stack marketplace · 4 role-based apps + backend services',
+      'points': [
+        'Delivered 4 production applications (Customer, Vendor, Rider, Admin) on shared Flutter/Dart + Firebase/backend architecture.',
+        'Platform migration: led the port from React Native (Expo) to Flutter across customer app and Backoffice web — preserving feature parity and data continuity.',
+        'Backend-controlled transactions: idempotent wallet/payout processing, funding, withdrawals, escrow-style delivery payments, confirmation-code release.',
+        'Security & authorization: RBAC, session verification and payment authorization — enforced server-side across all apps.',
+      ],
+    },
+    {
+      'role': 'Senior Software Engineer',
+      'co': 'Faadaakaa',
+      'period': 'Fintech / wallet product · mobile + backend',
+      'points': [
+        'Transaction PIN flows, wallet controls and Paystack integration.',
+        'reCAPTCHA-protected sensitive operations — security-sensitive decisions backend-enforced.',
+      ],
+    },
+    {
+      'role': 'Senior Software Engineer',
+      'co': 'Wiremoney / Wyrr',
+      'period': 'Cross-border remittance · mobile + backend',
+      'points': [
+        'Encrypted transaction flows, secure token storage, payment-provider integrations, backend-controlled transaction state and compliance-aware data handling.',
+        'Event-driven payments: webhook-driven status updates reconciled into consistent transaction state.',
+      ],
+    },
+  ];
+
   @override
   Widget build(BuildContext context) {
-    final isMobile = MediaQuery.of(context).size.width < 800;
-
+    final light = SiteConfig.useLightEditorial;
+    final isMobile = MediaQuery.of(context).size.width < 900;
     return Container(
-      width: double.infinity,
+      color: AppColors.bg(light),
       padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 20 : 100,
-        vertical: 100,
+          horizontal: isMobile ? 20 : 100, vertical: 90),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SectionHeader(
+              index: '06',
+              eyebrow: 'Experience',
+              title: 'Professional experience.'),
+          const SizedBox(height: 36),
+          for (final r in _roles) _block(r, light),
+        ],
+      ),
+    );
+  }
+
+  Widget _block(Map<String, Object> r, bool light) {
+    final points = r['points'] as List<String>;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 20),
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(
+        color: AppColors.card(light),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+            color: light ? AppColors.lightLine : Colors.white10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 60,
         children: [
-          _sectionHeader("Professional Experience"),
-          _experienceBlock(
-            "Engineering Manager | FullStack Flutter",
-            "DeyChop",
-            "April 2026 - Present (6 Months)",
-            AppStrings.deychopExperience,
-            ["assets/deychop/customer_vendor_rider_flow.mp4"],
-            false,
-            fullWidth: true,
-          ),
-          _experienceBlock(
-            "Senior Mobile Architect",
-            "eyewa",
-            "March 2022 — March 2026 (4 Years)",
-            AppStrings.eyewaExperience,
-            [
-              "assets/eyewa/mobile_eyewa_vto_demo.mp4",
-              "assets/eyewa/mobile_vto_arcore_android.mp4",
-              "assets/eyewa/mobile_vto_arkit_ios.mp4",
-            ],
-            isMobile,
-          ),
+          Text('${r['role']} · ${r['co']}',
+              style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.ink(light))),
+          const SizedBox(height: 4),
+          Text(r['period'] as String,
+              style: TextStyle(color: AppColors.muted(light))),
+          const SizedBox(height: 14),
+          for (final p in points)
+            Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Text('• $p',
+                    style: TextStyle(
+                        height: 1.55, color: AppColors.ink(light)))),
         ],
       ),
-    );
-  }
-
-  Widget _sectionHeader(String title) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: const TextStyle(
-            fontSize: 32,
-            fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        const SizedBox(height: 10),
-        Container(
-          width: 60,
-          height: 4,
-          decoration: BoxDecoration(
-            gradient: AppColors.primaryGradient,
-            borderRadius: BorderRadius.circular(2),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _experienceBlock(
-    String role,
-    String company,
-    String period,
-    String description,
-    List<String> videos,
-    bool isMobile, {
-    bool fullWidth = false,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Expanded(
-              child: Text(
-                "$role @ $company",
-                style: TextStyle(
-                  fontSize: isMobile ? 24 : 28,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
-                ),
-              ),
-            ),
-            if (!isMobile)
-              Text(
-                period,
-                style: TextStyle(
-                  fontSize: 16,
-                  color: AppColors.textSecondary,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-          ],
-        ),
-        if (isMobile) ...[
-          const SizedBox(height: 5),
-          Text(
-            period,
-            style: TextStyle(
-              fontSize: 14,
-              color: AppColors.textSecondary,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
-        const SizedBox(height: 30),
-        Text(
-          description,
-          style: const TextStyle(
-            fontSize: 18,
-            color: AppColors.textSecondary,
-            height: 1.6,
-          ),
-        ),
-        const SizedBox(height: 50),
-        Text(
-          "Showcase",
-          style: TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        const SizedBox(height: 30),
-        if (fullWidth)
-          _fullWidthVideo(videos.first)
-        else
-          SizedBox(
-            height: 550,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: videos.length,
-              separatorBuilder: (context, index) => const SizedBox(width: 20),
-              itemBuilder: (context, index) =>
-                  _videoCard(videos[index], isMobile),
-            ),
-          ),
-      ],
-    );
-  }
-
-  Widget _fullWidthVideo(String assetPath) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(15),
-      child: AspectRatio(
-        aspectRatio: 16 / 9,
-        child: VideoPlayerWidget(assetPath: assetPath, fullWidth: true),
-      ),
-    ).animate().fadeIn(duration: 500.ms).slideX(begin: 0.1);
-  }
-
-  Widget _videoCard(String assetPath, bool isMobile) {
-    return Container(
-      width: 300,
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: Colors.white.withOpacity(0.05)),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(15),
-        child: VideoPlayerWidget(assetPath: assetPath),
-      ),
-    ).animate().fadeIn(duration: 500.ms).slideX(begin: 0.1);
-  }
-}
-
-class VideoPlayerWidget extends StatefulWidget {
-  final String assetPath;
-  final bool fullWidth;
-  const VideoPlayerWidget({
-    super.key,
-    required this.assetPath,
-    this.fullWidth = false,
-  });
-
-  @override
-  State<VideoPlayerWidget> createState() => _VideoPlayerWidgetState();
-}
-
-class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
-  late VideoPlayerController _controller;
-  bool _isInitialized = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = VideoPlayerController.asset(widget.assetPath)
-      ..initialize().then((_) {
-        if (mounted) {
-          setState(() {
-            _isInitialized = true;
-            _controller.setLooping(true);
-            _controller.setVolume(0);
-            _controller.play();
-          });
-        }
-      });
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 800),
-      child: !_isInitialized
-          ? Container(
-                  key: const ValueKey('loading'),
-                  width: double.infinity,
-                  height: double.infinity,
-                  color: AppColors.surface,
-                  child: Center(
-                    child: Icon(
-                      Icons.play_circle_outline,
-                      color: AppColors.primary.withOpacity(0.2),
-                      size: 50,
-                    ),
-                  ),
-                )
-                .animate(onPlay: (controller) => controller.repeat())
-                .shimmer(
-                  duration: 1500.ms,
-                  color: AppColors.primary.withOpacity(0.1),
-                )
-          : SizedBox(
-              key: const ValueKey('video'),
-              width: double.infinity,
-              height: double.infinity,
-              child: FittedBox(
-                fit: widget.fullWidth || widget.assetPath.contains("mobile_")
-                    ? BoxFit.contain
-                    : BoxFit.cover,
-                child: SizedBox(
-                  width: _controller.value.size.width,
-                  height: _controller.value.size.height,
-                  child: VideoPlayer(_controller),
-                ),
-              ),
-            ),
     );
   }
 }

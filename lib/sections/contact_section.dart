@@ -1,188 +1,57 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-import 'package:my_portfolio/utils/constants.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:my_portfolio/utils/site_config.dart';
+import 'package:my_portfolio/widgets/section_header.dart';
 
 class ContactSection extends StatelessWidget {
   const ContactSection({super.key});
-
   @override
   Widget build(BuildContext context) {
-    final isMobile = MediaQuery.of(context).size.width < 800;
-
+    final light = SiteConfig.useLightEditorial;
+    final isMobile = MediaQuery.of(context).size.width < 900;
     return Container(
-      width: double.infinity,
+      color: AppColors.bg(light),
       padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 20 : 100,
-        vertical: 100,
-      ),
+          horizontal: isMobile ? 20 : 100, vertical: 90),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _sectionHeader("Get In Touch"),
-          const SizedBox(height: 40),
-          Text(
-            "I'm currently open to new opportunities and collaborations.\nFeel free to reach out through any of these platforms!",
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 18,
-              color: AppColors.textSecondary,
-              height: 1.6,
-            ),
-          ),
-          const SizedBox(height: 60),
-          Wrap(
-            spacing: 20,
-            runSpacing: 20,
-            alignment: WrapAlignment.center,
-            children: [
-              _contactCard(
-                "WhatsApp",
-                AppStrings.whatsappNumber,
-                FontAwesomeIcons.whatsapp,
-                "https://wa.me/2348143733836",
-                Colors.green,
-              ),
-              _contactCard(
-                "Email",
-                AppStrings.email,
-                FontAwesomeIcons.envelope,
-                "mailto:${AppStrings.email}",
-                AppColors.primary,
-              ),
-            ],
-          ),
-          const SizedBox(height: 80),
-          _resumeBanner(isMobile),
+          const SectionHeader(
+              index: '07',
+              eyebrow: 'Contact',
+              title: 'Building something? Let’s talk.',
+              subtitle:
+                  'Whether you need a mobile product, a wallet hardening pass, or extra engineering support.'),
+          const SizedBox(height: 32),
+          Wrap(spacing: 12, runSpacing: 12, children: [
+            _btn('WhatsApp', const FaIcon(FontAwesomeIcons.whatsapp, size: 16),
+                SiteConfig.whatsappUrl, light),
+            _btn('Email', const FaIcon(FontAwesomeIcons.envelope, size: 16),
+                'mailto:${SiteConfig.email}', light),
+            _btn('Book A Call', const FaIcon(FontAwesomeIcons.calendar, size: 16),
+                SiteConfig.calendlyUrl, light),
+            _btn('Download CV', const FaIcon(FontAwesomeIcons.download, size: 16),
+                'assets/Maugost_Okore_CV.pdf', light),
+          ]),
         ],
       ),
     );
   }
 
-  Widget _sectionHeader(String title) {
-    return Column(
-      children: [
-        Text(
-          title,
-          style: const TextStyle(
-            fontSize: 32,
-            fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        const SizedBox(height: 10),
-        Container(
-          width: 80,
-          height: 4,
-          decoration: BoxDecoration(
-            gradient: AppColors.primaryGradient,
-            borderRadius: BorderRadius.circular(2),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _contactCard(String platform, String value, dynamic icon, String url, Color color) {
-    return InkWell(
-      onTap: () async {
-        final uri = Uri.parse(url);
-        if (await canLaunchUrl(uri)) {
-          await launchUrl(uri);
-        }
-      },
-      borderRadius: BorderRadius.circular(15),
-      child: Container(
-        width: 300,
-        padding: const EdgeInsets.symmetric(vertical: 30, horizontal: 20),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(15),
-          border: Border.all(color: color.withValues(alpha: 0.2)),
-        ),
-        child: Column(
-          children: [
-            FaIcon(icon, color: color, size: 40),
-            const SizedBox(height: 20),
-            Text(
-              platform,
-              style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: AppColors.textPrimary,
-              ),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              value,
-              style: const TextStyle(
-                fontSize: 16,
-                color: AppColors.textSecondary,
-              ),
-            ),
-          ],
-        ),
-      ),
-    ).animate().fadeIn(duration: 500.ms).slideY(begin: 0.1);
-  }
-
-  Widget _resumeBanner(bool isMobile) {
-    return Container(
-      width: double.infinity,
-      constraints: const BoxConstraints(maxWidth: 900),
-      padding: const EdgeInsets.all(40),
-      decoration: BoxDecoration(
-        gradient: AppColors.primaryGradient,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: isMobile
-          ? Column(
-              children: [
-                const Text(
-                  "Interested in my full profile?",
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                _resumeButton(),
-              ],
-            )
-          : Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  "Interested in my full profile?",
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-                _resumeButton(),
-              ],
-            ),
-    );
-  }
-
-  Widget _resumeButton() {
+  Widget _btn(String label, FaIcon icon, String url, bool light) {
     return ElevatedButton.icon(
-      onPressed: () {
-        launchUrl(
-          Uri.parse(AppStrings.resumePath),
-          mode: LaunchMode.externalApplication,
-        );
-      },
-      icon: const Icon(Icons.download),
-      label: const Text("Download Resume"),
+      onPressed: () =>
+          launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
+      icon: icon,
+      label: Text(label),
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.white,
-        foregroundColor: AppColors.primary,
-        padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      ),
+          backgroundColor: light ? AppColors.lightInk : AppColors.surface,
+          foregroundColor: Colors.white,
+          padding:
+              const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12))),
     );
   }
 }

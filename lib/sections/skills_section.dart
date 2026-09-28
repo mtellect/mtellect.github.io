@@ -1,147 +1,111 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-import 'package:my_portfolio/utils/constants.dart';
+import 'package:my_portfolio/utils/site_config.dart';
+import 'package:my_portfolio/widgets/section_header.dart';
 
 class SkillsSection extends StatelessWidget {
   const SkillsSection({super.key});
 
+  static const _groups = [
+    {
+      'tab': '01 · Mobile',
+      'skills': [
+        'Flutter / Dart (8+ yrs)',
+        'React Native / Expo',
+        'Swift / SwiftUI / UIKit',
+        'Kotlin / Java + AAC',
+        'Platform Channels & plugins',
+        'VTO · ARCore / ARKit',
+      ],
+    },
+    {
+      'tab': '02 · Backend',
+      'skills': [
+        'Spring Boot (Java/Kotlin)',
+        'Serverpod / Dart',
+        'Firebase Functions',
+        'REST / RPC design',
+        'PostgreSQL + indexing',
+        'Paystack / Flutterwave',
+      ],
+    },
+  ];
+
   @override
   Widget build(BuildContext context) {
-    final isMobile = MediaQuery.of(context).size.width < 800;
-
+    final light = SiteConfig.useLightEditorial;
+    final isMobile = MediaQuery.of(context).size.width < 900;
     return Container(
-      width: double.infinity,
-      color: AppColors.surface.withOpacity(0.5),
+      color: AppColors.card(light),
       padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 20 : 100,
-        vertical: 80,
-      ),
+          horizontal: isMobile ? 20 : 100, vertical: 90),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            "What I Do",
-            style: TextStyle(
-              fontSize: 32,
-              fontWeight: FontWeight.bold,
-              color: AppColors.textPrimary,
-            ),
-          ).animate().fadeIn(),
-          const SizedBox(height: 20),
-          Container(
-            width: 80,
-            height: 4,
-            decoration: BoxDecoration(
-              gradient: AppColors.primaryGradient,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ).animate().fadeIn(delay: 200.ms).scaleX(),
-          const SizedBox(height: 60),
-          Wrap(
-            spacing: 30,
-            runSpacing: 30,
-            alignment: WrapAlignment.center,
-            children: [
-              _skillCard(
-                "Fullstack Development",
-                "I build complete applications from frontend to backend. Expert in Flutter for multi-platform apps and Serverpod for robust, type-safe backends.",
-                Icons.layers,
-              ),
-              _skillCard(
-                "Mobile Engineering",
-                "Specialized in high-performance Flutter applications with complex animations, custom rendering, and deep native integrations.",
-                Icons.phone_android,
-              ),
-              _skillCard(
-                "AR & VTO Tech",
-                "Deep experience with Virtual Try-On (VTO) using ARCore and ARKit. Expertise in 3D face metrics and real-time mesh rendering.",
-                Icons.view_in_ar,
-              ),
-              _skillCard(
-                "Backend & APIs",
-                "Designing scalable APIs and database architectures. Experienced with PostgreSQL, Docker, and cloud deployments.",
-                Icons.api,
-              ),
-            ],
-          ),
-          const SizedBox(height: 60),
-          _techStackGrid(),
+          const SectionHeader(
+              index: '04',
+              eyebrow: 'What I Do',
+              title: 'What I build with.',
+              subtitle:
+                  'Tools and technologies I use most to turn ideas into real shippable products.'),
+          const SizedBox(height: 36),
+          isMobile
+              ? Column(children: [for (final g in _groups) _panel(g, light)])
+              : Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                      for (final g in _groups)
+                        Expanded(child: _panel(g, light)),
+                    ]),
         ],
       ),
     );
   }
 
-  Widget _skillCard(String title, String description, IconData icon) {
+  Widget _panel(Map<String, Object> g, bool light) {
+    final skills = g['skills'] as List<String>;
     return Container(
-      width: 350,
-      padding: const EdgeInsets.all(30),
+      margin: const EdgeInsets.all(8),
+      padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white.withOpacity(0.05)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.2),
-            blurRadius: 10,
-            offset: const Offset(0, 5),
-          ),
-        ],
+        color: AppColors.bg(light),
+        borderRadius: BorderRadius.circular(24),
+        border:
+            Border.all(color: light ? AppColors.lightLine : Colors.white10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: AppColors.primary, size: 40),
-          const SizedBox(height: 20),
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-              color: AppColors.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 15),
-          Text(
-            description,
-            style: const TextStyle(
-              fontSize: 16,
-              color: AppColors.textSecondary,
-              height: 1.5,
-            ),
+          Text(g['tab'] as String,
+              style: TextStyle(
+                  fontSize: 13,
+                  letterSpacing: 1.5,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.muted(light))),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              for (final s in skills)
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 16, vertical: 10),
+                  decoration: BoxDecoration(
+                    color: AppColors.card(light),
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(
+                        color:
+                            light ? AppColors.lightLine : Colors.white10),
+                  ),
+                  child: Text(s,
+                      style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: AppColors.ink(light))),
+                ),
+            ],
           ),
         ],
-      ),
-    ).animate().fadeIn(duration: 500.ms).slideY(begin: 0.1);
-  }
-
-  Widget _techStackGrid() {
-    final techs = [
-      "Flutter", "Dart", "Serverpod", "Firebase", "PostgreSQL", 
-      "ARCore", "ARKit", "Docker", "Git", "Java", "Kotlin", "Swift"
-    ];
-
-    return Wrap(
-      spacing: 15,
-      runSpacing: 15,
-      alignment: WrapAlignment.center,
-      children: techs.map((tech) => _techBadge(tech)).toList(),
-    );
-  }
-
-  Widget _techBadge(String name) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      decoration: BoxDecoration(
-        color: AppColors.primary.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: AppColors.primary.withOpacity(0.3)),
-      ),
-      child: Text(
-        name,
-        style: const TextStyle(
-          color: AppColors.primary,
-          fontWeight: FontWeight.w600,
-          fontSize: 14,
-        ),
       ),
     );
   }
