@@ -19,6 +19,116 @@ class SiteConfig {
     'Along',
   ];
 
+  // ── Story: who I am, in my own words. Edit here, the whole site follows. ──
+  static const String role = 'Full-Stack Product Engineer';
+  static const String heroHeadline = 'I build products from the board up.';
+  static const String heroSub =
+      'Self-taught on Arduino and microcontrollers, now 12+ years shipping '
+      'production software end to end — Flutter and native mobile, Spring Boot '
+      'and Dart/Serverpod backends, and the web consoles that run them. I have '
+      'led teams of 10 and shipped apps to 500,000+ people.';
+
+  // The origin arc: Arduino -> Android/IoT -> Flutter -> full-stack Dart.
+  static const List<String> originStory = [
+    'I did not come into software through a classroom. I started with C++ on an '
+        'Arduino — wiring sensors, fighting microcontrollers, and learning early '
+        'that if you do not understand the machine underneath, you are only '
+        'guessing. That embedded curiosity pulled me into Android, where I could '
+        'put the things I built into people’s hands as IoT products.',
+    'Android became home for a while. Then the market made a simple promise: '
+        'iOS paid more, and Flutter let me serve both platforms from one '
+        'codebase. I followed the work, and I have been shipping Flutter and '
+        'native apps ever since.',
+    'The stack grew around me as the work demanded it — Parse SDK and MongoDB in '
+        'the early days, Firebase for realtime and auth, and now Serverpod and '
+        'shelf for full-stack Dart. Today I work across the whole product: the '
+        'app people tap, the backend that guards the money, and the web console '
+        'that runs it all.',
+  ];
+
+  // Proof beyond the code — the receipts.
+  static const List<Map<String, String>> proof = [
+    {
+      'icon': 'degree',
+      'title': 'B.Sc Electrical & Electronics Engineering',
+      'desc':
+          'A circuits-and-systems foundation that still shapes how I debug software today.',
+    },
+    {
+      'icon': 'scale',
+      'title': '500,000+ downloads',
+      'desc': 'Flagship consumer app live on the App Store and Google Play.',
+    },
+    {
+      'icon': 'team',
+      'title': 'Teams of up to 10',
+      'desc':
+          'Led and mentored mobile engineers — owning architecture, reviews and delivery.',
+    },
+    {
+      'icon': 'clock',
+      'title': '12+ years shipping',
+      'desc': 'Production products end to end, from first sketch to release train.',
+    },
+    {
+      'icon': 'payment',
+      'title': '3+ payment processors',
+      'desc':
+          'Paystack, Flutterwave and Interac wired into fintech-grade money flows.',
+    },
+    {
+      'icon': 'ai',
+      'title': 'AI-native workflow',
+      'desc':
+          'Claude Code, Cursor and Copilot daily — every generated line reviewed before it ships.',
+    },
+  ];
+
+  // How I work — the rules I bring to every product.
+  static const List<Map<String, String>> principles = [
+    {
+      'n': '01',
+      'title': 'Understand the machine first.',
+      'desc':
+          'Embedded roots taught me this. I do not ship code I cannot explain down to the layers that matter.',
+    },
+    {
+      'n': '02',
+      'title': 'Security lives on the server.',
+      'desc':
+          'Wallets, payouts and permissions are decided backend-side. The client is never the source of truth.',
+    },
+    {
+      'n': '03',
+      'title': 'Design for failure, not the happy path.',
+      'desc':
+          'Idempotent transactions, retries and webhook reconciliation — so money and data survive the real world.',
+    },
+    {
+      'n': '04',
+      'title': 'Build for the next engineer.',
+      'desc':
+          'Modular layers, clear names, honest comments. Code should be easy to hand over, not just easy to write.',
+    },
+    {
+      'n': '05',
+      'title': 'Own it end to end.',
+      'desc':
+          'From schema to screen to release. One engineer across the whole surface beats a handoff every time.',
+    },
+  ];
+
+  static const String outsideIntro =
+      'Give me a sharp crime thriller, a big action franchise, or a documentary '
+      'about how something actually works, and I am happy. I chase the same '
+      'thing in films that I chase in engineering: a real story, told properly, '
+      'where the details hold up. If the plot is good, I am probably watching.';
+  static const List<String> outsideTags = [
+    'Crime & thriller',
+    'Action',
+    'Documentaries',
+  ];
+
   // Editable services — change here, UI updates everywhere.
   // Reviewed against CV: Eyewa (500k+, team of 10, modular refactor, VTO),
   // DeyChop (4 apps, RN->Flutter migration, idempotent wallets), Faadaakaa
@@ -90,13 +200,13 @@ class SiteConfig {
       'quote':
           'I had the pleasure of working alongside Maugost Okore at Eyewa, and I can confidently say he is a standout professional. He brings solutions, not just problems. He is reliable, easy to work with, and someone the team could always count on.',
       'name': 'Muhammad Mujtaba',
-      'role': 'Eyewa . Mobile Team Lead',
+      'role': 'Eyewa · Mobile Team Lead',
     },
     {
       'quote':
           'He has taken on increasingly complex projects, from 3D rendering to virtual reality SDKs, all while staying calm and focused. He truly understands what he is building, not just how to code it, and he consistently delivers solid work on time.',
       'name': 'Aleksandr Popov',
-      'role': 'Eyewa . Mobile Lead',
+      'role': 'Eyewa · Mobile Lead',
     },
     {
       'quote':
@@ -128,7 +238,9 @@ class AppColors {
   static const Color lightInk = Color(0xFF0A0A0A);
   static const Color lightMuted = Color(0xFF6B7280);
   static const Color lightLine = Color(0xFFE8E4DC);
+  static const Color lightChip = Color(0xFFF1EEE8);
   static const Color lightAccent = Color(0xFF0EA5E9);
+  static const Color panel = Color(0xFF111111);
 
   // Legacy dark (keep for toggle)
   static const Color background = Color(0xFF0F172A);

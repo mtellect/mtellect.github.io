@@ -60,9 +60,9 @@ class ExperienceSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SectionHeader(
-              index: '06',
+              index: '07',
               eyebrow: 'Experience',
-              title: 'Professional experience.'),
+              title: 'Where I have done the work.'),
           const SizedBox(height: 36),
           for (final r in _roles) _block(r, light),
         ],

@@ -21,11 +21,22 @@ class SkillsSection extends StatelessWidget {
       'tab': '02 · Backend',
       'skills': [
         'Spring Boot (Java/Kotlin)',
-        'Serverpod / Dart',
-        'Firebase Functions',
-        'REST / RPC design',
-        'PostgreSQL + indexing',
-        'Paystack / Flutterwave',
+        'Serverpod / shelf (Dart)',
+        'Firebase Cloud Functions',
+        'REST / RPC API design',
+        'PostgreSQL · schema & indexing',
+        'Paystack / Flutterwave / Interac',
+      ],
+    },
+    {
+      'tab': '03 · Web & Delivery',
+      'skills': [
+        'React / TypeScript',
+        'Admin panels & dashboards',
+        'REST / GraphQL consumption',
+        'Docker · CI/CD pipelines',
+        'App Store & Play releases',
+        'Crashlytics & observability',
       ],
     },
   ];
@@ -42,11 +53,11 @@ class SkillsSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SectionHeader(
-              index: '04',
-              eyebrow: 'What I Do',
-              title: 'What I build with.',
+              index: '06',
+              eyebrow: 'What I Build With',
+              title: 'The stack I reach for.',
               subtitle:
-                  'Tools and technologies I use most to turn ideas into real shippable products.'),
+                  'The tools I use most to take a product from idea to production.'),
           const SizedBox(height: 36),
           isMobile
               ? Column(children: [for (final g in _groups) _panel(g, light)])

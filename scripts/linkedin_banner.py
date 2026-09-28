@@ -27,14 +27,16 @@ def font(bold, size):
     return ImageFont.load_default()
 
 # --- badge (torn-tape look: dark rounded rect, top-left) ---
-bx, by, bw, bh = 70, 52, 470, 64
-d.rounded_rectangle([bx, by, bx + bw, by + bh], radius=4, fill=BADGE_BG)
+bx, by, bh = 70, 52, 64
+badge_text = "</>  Full-Stack Product Engineer"
 fb = font(True, 28)
-d.text((bx + 28, by + 14), "</>  Senior Mobile Engineer", font=fb, fill=BADGE_FG)
+bw = int(d.textlength(badge_text, font=fb)) + 56
+d.rounded_rectangle([bx, by, bx + bw, by + bh], radius=4, fill=BADGE_BG)
+d.text((bx + 28, by + 14), badge_text, font=fb, fill=BADGE_FG)
 
 # --- headline right side, maroon serif, 3 lines ---
 f1 = font(True, 52)
-lines = ["I Build Mobile Apps", "That Look Good And Work", "Even Better."]
+lines = ["I Build Products", "From The Board", "To The Cloud."]
 x0, y0 = 800, 66
 for i, ln in enumerate(lines):
     d.text((x0, y0 + i * 68), ln, font=f1, fill=MAROON)
@@ -48,7 +50,7 @@ d.line(pts2, fill=GOLD, width=9, joint="curve")
 
 # --- sub-line under badge ---
 fs = font(False, 26)
-d.text((bx + 4, by + bh + 22), "Flutter  •  500k+ downloads  •  12+ yrs",
+d.text((bx + 4, by + bh + 22), "Flutter  •  Native  •  Backend  •  12+ yrs",
        font=fs, fill=(110, 90, 70))
 
 # --- dark blurred bottom edge ---

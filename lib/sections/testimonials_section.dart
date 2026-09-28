@@ -16,9 +16,9 @@ class TestimonialsSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SectionHeader(
-              index: '03',
+              index: '09',
               eyebrow: 'Testimonials',
-              title: 'What people say.'),
+              title: 'In their words.'),
           const SizedBox(height: 40),
           Wrap(
             spacing: 16,

@@ -17,11 +17,11 @@ class ServicesSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SectionHeader(
-              index: '02',
+              index: '08',
               eyebrow: 'Services',
-              title: 'Choose how we can work.',
+              title: 'Three ways to bring me in.',
               subtitle:
-                  'Three offers mapped to what I have actually shipped.'),
+                  'Every offer maps to something I have actually shipped.'),
           const SizedBox(height: 40),
           isMobile
               ? Column(children: [
@@ -41,7 +41,7 @@ class ServicesSection extends StatelessWidget {
           const SizedBox(height: 24),
           Center(
             child: Text(
-                'Not sure which fits? Tell me what you are building.',
+                'Not sure which one fits? Tell me what you are building and I will point you to it.',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: AppColors.muted(light))),
           ),

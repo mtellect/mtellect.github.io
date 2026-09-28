@@ -26,8 +26,8 @@ class SectionHeader extends StatelessWidget {
                 color: AppColors.ink(light), height: 1.1)),
         if (subtitle != null) ...[
           const SizedBox(height: 12),
-          SizedBox(
-            width: 640,
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
             child: Text(subtitle!,
                 style: TextStyle(fontSize: 17, height: 1.6, color: AppColors.muted(light))),
           ),

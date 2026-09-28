@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:my_portfolio/utils/site_config.dart';
 import 'package:my_portfolio/widgets/section_header.dart';
 import 'package:my_portfolio/sections/featured_data.dart';
@@ -20,9 +21,9 @@ class FeaturedWorkSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SectionHeader(
-              index: '01',
+              index: '02',
               eyebrow: 'Featured Projects',
-              title: 'A few things I have helped build and ship.'),
+              title: 'Work that shipped, and stayed shipped.'),
           const SizedBox(height: 48),
           for (int i = 0; i < featuredProjects.length; i++) ...[
             _row(context, featuredProjects[i], i.isEven, isMobile, light),
@@ -38,7 +39,7 @@ class FeaturedWorkSection extends StatelessWidget {
     final video = ClipRRect(
       borderRadius: BorderRadius.circular(24),
       child: Container(
-        color: light ? const Color(0xFF111111) : AppColors.surface,
+        color: light ? AppColors.panel : AppColors.surface,
         child: AspectRatio(
             aspectRatio: 9 / 14, child: FeaturedVideo(path: p.video)),
       ),
@@ -94,6 +95,40 @@ class FeaturedWorkSection extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12))),
           child: const Text('View Case Study'),
         ),
+        if (p.links.isNotEmpty) ...[
+          const SizedBox(height: 18),
+          Text('AVAILABLE ON',
+              style: TextStyle(
+                  fontSize: 12,
+                  letterSpacing: 1.5,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.muted(light))),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final e in p.links.entries)
+                OutlinedButton(
+                  onPressed: () => launchUrl(Uri.parse(e.value),
+                      mode: LaunchMode.externalApplication),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.ink(light),
+                    side: BorderSide(
+                        color:
+                            light ? AppColors.lightLine : Colors.white10),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 10),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10)),
+                  ),
+                  child: Text(e.key,
+                      style: const TextStyle(
+                          fontSize: 13, fontWeight: FontWeight.w600)),
+                ),
+            ],
+          ),
+        ],
       ],
     );
     if (isMobile) {
@@ -119,7 +154,7 @@ class FeaturedWorkSection extends StatelessWidget {
   Widget _chip(String s, bool light) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-            color: light ? const Color(0xFFF1EEE8) : AppColors.surface,
+            color: light ? AppColors.lightChip : AppColors.surface,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
                 color: light ? AppColors.lightLine : Colors.white10)),

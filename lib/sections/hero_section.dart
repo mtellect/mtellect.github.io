@@ -18,11 +18,11 @@ class HeroSection extends StatelessWidget {
           bottom: 60),
       child: isMobile
           ? Column(children: [
-              heroPhoto(),
+              heroPhoto(light),
               const SizedBox(height: 32),
               heroCopy(isMobile, light),
               const SizedBox(height: 24),
-              trustedStrip(light),
+              trustedStrip(light, center: true),
             ])
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -32,7 +32,7 @@ class HeroSection extends StatelessWidget {
                     children: [
                       Expanded(child: heroCopy(isMobile, light)),
                       const SizedBox(width: 48),
-                      heroPhoto(),
+                      heroPhoto(light),
                     ]),
                 const SizedBox(height: 48),
                 trustedStrip(light),

@@ -9,7 +9,7 @@ Widget heroCopy(bool isMobile, bool light) {
     crossAxisAlignment:
         isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
     children: [
-      Text('MAUGOST OKORE · SENIOR SOFTWARE ENGINEER',
+      Text('MAUGOST OKORE · ${SiteConfig.role.toUpperCase()}',
               style: TextStyle(
                   fontSize: 13,
                   letterSpacing: 2,
@@ -18,7 +18,7 @@ Widget heroCopy(bool isMobile, bool light) {
           .animate()
           .fadeIn(duration: 400.ms),
       const SizedBox(height: 16),
-      Text('I Build Mobile Platforms That Look Good And Work Even Better.',
+      Text(SiteConfig.heroHeadline,
               textAlign: isMobile ? TextAlign.center : TextAlign.start,
               style: GoogleFonts.fraunces(
                   fontSize: isMobile ? 40 : 60,
@@ -28,8 +28,7 @@ Widget heroCopy(bool isMobile, bool light) {
           .animate()
           .fadeIn(delay: 150.ms, duration: 500.ms),
       const SizedBox(height: 16),
-      Text(
-              '12+ years shipping production products. 8+ years Flutter/Dart. Flagship app at 500,000+ downloads. Teams up to 10.',
+      Text(SiteConfig.heroSub,
               textAlign: isMobile ? TextAlign.center : TextAlign.start,
               style: TextStyle(
                   fontSize: 17, height: 1.6, color: AppColors.muted(light)))
@@ -54,7 +53,7 @@ Widget heroCopy(bool isMobile, bool light) {
             child: const Text('Hire Me'),
           ),
           OutlinedButton(
-            onPressed: () => launchUrl(Uri.parse('assets/Maugost_Okore_CV.pdf'),
+            onPressed: () => launchUrl(Uri.parse(SiteConfig.cvAssetPath),
                 mode: LaunchMode.externalApplication),
             style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.ink(light),
@@ -74,13 +73,14 @@ Widget heroCopy(bool isMobile, bool light) {
   );
 }
 
-Widget heroPhoto() {
+Widget heroPhoto(bool light) {
   return Container(
     width: 280,
     height: 340,
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(24),
-      border: Border.all(color: AppColors.lightLine),
+      border: Border.all(
+          color: light ? AppColors.lightLine : Colors.white10),
       image: const DecorationImage(
         image: AssetImage('assets/passport_photo.png'),
         fit: BoxFit.cover,
@@ -89,9 +89,10 @@ Widget heroPhoto() {
   ).animate().fadeIn(duration: 600.ms).scale();
 }
 
-Widget trustedStrip(bool light) {
+Widget trustedStrip(bool light, {bool center = false}) {
   return Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
+    crossAxisAlignment:
+        center ? CrossAxisAlignment.center : CrossAxisAlignment.start,
     children: [
       Text('TRUSTED BY AMAZING COMPANIES',
           style: TextStyle(
@@ -103,6 +104,7 @@ Widget trustedStrip(bool light) {
       Wrap(
         spacing: 12,
         runSpacing: 12,
+        alignment: center ? WrapAlignment.center : WrapAlignment.start,
         children: [
           for (final t in SiteConfig.trustedBy)
             Container(

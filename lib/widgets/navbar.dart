@@ -7,7 +7,7 @@ class Navbar extends StatelessWidget {
   final Function(int) onNavTap;
   const Navbar({super.key, required this.onNavTap});
 
-  static const labels = ['Home', 'Work', 'Skills', 'Experience', 'Services', 'Testimonials', 'Contact'];
+  static const labels = ['Home', 'Story', 'Work', 'Proof', 'Services', 'Testimonials', 'Contact'];
 
   @override
   Widget build(BuildContext context) {

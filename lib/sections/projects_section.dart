@@ -35,9 +35,9 @@ class ProjectsSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SectionHeader(
-              index: '05',
+              index: '03',
               eyebrow: 'Selected Work',
-              title: 'More things I have shipped.',
+              title: 'Even more from the archive.',
               subtitle: 'Beyond the three featured builds.'),
           const SizedBox(height: 36),
           LayoutBuilder(builder: (ctx, c) {
@@ -91,7 +91,7 @@ class ProjectsSection extends StatelessWidget {
               child: m.isImage
                   ? Image.asset(m.asset, fit: BoxFit.cover)
                   : Container(
-                      color: const Color(0xFF111111),
+                      color: AppColors.panel,
                       child: FeaturedVideo(path: m.asset)),
             ),
           ),

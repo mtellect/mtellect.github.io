@@ -2,12 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:my_portfolio/utils/site_config.dart';
 import 'package:my_portfolio/sections/hero_section.dart';
+import 'package:my_portfolio/sections/about_section.dart';
 import 'package:my_portfolio/sections/featured_work_section.dart';
+import 'package:my_portfolio/sections/projects_section.dart';
+import 'package:my_portfolio/sections/proof_section.dart';
+import 'package:my_portfolio/sections/principles_section.dart';
 import 'package:my_portfolio/sections/skills_section.dart';
 import 'package:my_portfolio/sections/experience_section.dart';
-import 'package:my_portfolio/sections/projects_section.dart';
 import 'package:my_portfolio/sections/services_section.dart';
 import 'package:my_portfolio/sections/testimonials_section.dart';
+import 'package:my_portfolio/sections/outside_section.dart';
 import 'package:my_portfolio/sections/contact_section.dart';
 import 'package:my_portfolio/widgets/navbar.dart';
 
@@ -23,12 +27,12 @@ class MyPortfolio extends StatelessWidget {
     final light = SiteConfig.useLightEditorial;
     final base = light ? Brightness.light : Brightness.dark;
     return MaterialApp(
-      title: 'Maugost Okore | Senior Software Engineer',
+      title: 'Maugost Okore | Full-Stack Product Engineer',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: base,
         scaffoldBackgroundColor: AppColors.bg(light),
-        textTheme: GoogleFonts.interTextTheme(Theme.of(context).textTheme).apply(
+        textTheme: GoogleFonts.interTextTheme(ThemeData(brightness: base).textTheme).apply(
           bodyColor: AppColors.ink(light),
           displayColor: AppColors.ink(light),
         ),
@@ -61,11 +65,10 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final ScrollController _scrollController = ScrollController();
   final GlobalKey _heroKey = GlobalKey();
+  final GlobalKey _storyKey = GlobalKey();
   final GlobalKey _workKey = GlobalKey();
-  final GlobalKey _skillsKey = GlobalKey();
-  final GlobalKey _experienceKey = GlobalKey();
+  final GlobalKey _proofKey = GlobalKey();
   final GlobalKey _servicesKey = GlobalKey();
   final GlobalKey _testimonialsKey = GlobalKey();
   final GlobalKey _contactKey = GlobalKey();
@@ -84,16 +87,19 @@ class _HomePageState extends State<HomePage> {
       body: Stack(
         children: [
           SingleChildScrollView(
-            controller: _scrollController,
             child: Column(
               children: [
                 HeroSection(key: _heroKey),
+                AboutSection(key: _storyKey),
                 FeaturedWorkSection(key: _workKey),
-                SkillsSection(key: _skillsKey),
-                ExperienceSection(key: _experienceKey),
-                ServicesSection(key: _servicesKey),
                 const ProjectsSection(),
+                ProofSection(key: _proofKey),
+                const PrinciplesSection(),
+                const SkillsSection(),
+                const ExperienceSection(),
+                ServicesSection(key: _servicesKey),
                 TestimonialsSection(key: _testimonialsKey),
+                const OutsideSection(),
                 ContactSection(key: _contactKey),
                 const Footer(),
               ],
@@ -103,9 +109,9 @@ class _HomePageState extends State<HomePage> {
             onNavTap: (index) {
               switch (index) {
                 case 0: _scrollToSection(_heroKey); break;
-                case 1: _scrollToSection(_workKey); break;
-                case 2: _scrollToSection(_skillsKey); break;
-                case 3: _scrollToSection(_experienceKey); break;
+                case 1: _scrollToSection(_storyKey); break;
+                case 2: _scrollToSection(_workKey); break;
+                case 3: _scrollToSection(_proofKey); break;
                 case 4: _scrollToSection(_servicesKey); break;
                 case 5: _scrollToSection(_testimonialsKey); break;
                 case 6: _scrollToSection(_contactKey); break;
@@ -131,7 +137,7 @@ class Footer extends StatelessWidget {
           Divider(color: light ? AppColors.lightLine : AppColors.surface, height: 1),
           const SizedBox(height: 24),
           Text(
-            "© ${DateTime.now().year} Maugost Okore · Senior Software Engineer · Built with Flutter Web",
+            "© ${DateTime.now().year} Maugost Okore · ${SiteConfig.role} · Built with Flutter Web",
             textAlign: TextAlign.center,
             style: TextStyle(color: AppColors.muted(light), fontSize: 14),
           ),
@@ -140,4 +146,3 @@ class Footer extends StatelessWidget {
     );
   }
 }
-

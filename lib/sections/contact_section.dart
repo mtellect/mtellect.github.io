@@ -18,11 +18,11 @@ class ContactSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SectionHeader(
-              index: '07',
+              index: '11',
               eyebrow: 'Contact',
-              title: 'Building something? Let’s talk.',
+              title: 'Got something to build? Let’s talk.',
               subtitle:
-                  'Whether you need a mobile product, a wallet hardening pass, or extra engineering support.'),
+                  'A mobile product, a wallet hardening pass, or extra engineering capacity — tell me what you are working on.'),
           const SizedBox(height: 32),
           Wrap(spacing: 12, runSpacing: 12, children: [
             _btn('WhatsApp', const FaIcon(FontAwesomeIcons.whatsapp, size: 16),
@@ -32,7 +32,7 @@ class ContactSection extends StatelessWidget {
             _btn('Book A Call', const FaIcon(FontAwesomeIcons.calendar, size: 16),
                 SiteConfig.calendlyUrl, light),
             _btn('Download CV', const FaIcon(FontAwesomeIcons.download, size: 16),
-                'assets/Maugost_Okore_CV.pdf', light),
+                SiteConfig.cvAssetPath, light),
           ]),
         ],
       ),

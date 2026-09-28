@@ -1,39 +1,96 @@
 class FeaturedProject {
-  final String index, title, role, desc, video, problem, solution;
+  final String index,
+      title,
+      role,
+      desc,
+      video,
+      overview,
+      challenge,
+      solution;
   final List<String> stack, outcomes;
   final Map<String, String> links;
-  const FeaturedProject({required this.index, required this.title, required this.role, required this.desc, required this.video, required this.stack, required this.outcomes, required this.links, required this.problem, required this.solution});
+  const FeaturedProject({
+    required this.index,
+    required this.title,
+    required this.role,
+    required this.desc,
+    required this.video,
+    required this.stack,
+    required this.outcomes,
+    required this.links,
+    required this.overview,
+    required this.challenge,
+    required this.solution,
+  });
 }
 
 const featuredProjects = [
   FeaturedProject(
-    index: '01', title: 'Eyewa', role: 'App Team · Senior Engineer (VTO)',
-    desc: 'Flagship eyewear retail app at 500,000+ downloads — I was on the app team building the Virtual Try-On (VTO) experience: try on eyewear digitally with high precision on both ARCore (Android) and ARKit (iOS), plus custom rendering and performance work.',
+    index: '01',
+    title: 'Eyewa',
+    role: 'App Team · Senior Engineer (VTO)',
+    desc:
+        'Flagship eyewear retail app at 500,000+ downloads. I was on the app team building the Virtual Try-On experience — trying eyewear on digitally, with high precision, on both iOS and Android.',
     video: 'assets/eyewa/mobile_vto_pdp_demo.mp4',
     stack: ['Flutter', 'ARCore', 'ARKit', 'Swift', 'Kotlin'],
-    outcomes: ['VTO shipped on iOS + Android', '500k+ downloads', 'Stability + performance uplift'],
-    links: {'Eyewa (iOS)': 'https://apps.apple.com/us/app/eyewa-eyewear-shopping-app/id1463605579', 'Eyewa (Android)': 'https://play.google.com/store/apps/details?id=com.eyewa.app', 'Optical Club (iOS)': 'https://apps.apple.com/sa/app/optical-club-by-eyewa/id6740026550', 'Optical Club (Android)': 'https://play.google.com/store/apps/details?id=com.eyewa.app.toc'},
-    problem: 'Eyewear is hard to sell online — fit and look matter, returns are expensive, and the inherited app codebase was slowing VTO iteration.',
-    solution: 'Built VTO with ARCore/ARKit and custom rendering for precise, real-time try-on; native Swift/Kotlin bridges via Platform Channels; modular refactor of the app layer; Crashlytics-driven stability and CI/CD release trains.',
+    outcomes: [
+      'VTO shipped on iOS + Android',
+      '500k+ downloads',
+      'Stability + performance uplift',
+    ],
+    links: {
+      'Eyewa (iOS)':
+          'https://apps.apple.com/us/app/eyewa-eyewear-shopping-app/id1463605579',
+      'Eyewa (Android)':
+          'https://play.google.com/store/apps/details?id=com.eyewa.app',
+      'Optical Club (iOS)':
+          'https://apps.apple.com/sa/app/optical-club-by-eyewa/id6740026550',
+      'Optical Club (Android)':
+          'https://play.google.com/store/apps/details?id=com.eyewa.app.toc',
+    },
+    overview:
+        'Eyewa is a flagship eyewear retail app with 500,000+ downloads. I joined the app team to build the Virtual Try-On experience — letting customers see eyewear on their own face, accurately, before they buy.',
+    challenge:
+        'Eyewear is hard to sell online. Fit and look decide the purchase, returns are expensive, and the inherited codebase was slowing every VTO iteration. The try-on had to feel instant and precise across two very different AR stacks.',
+    solution:
+        'I built VTO on ARCore (Android) and ARKit (iOS) with custom rendering for real-time accuracy, bridged native Swift and Kotlin through Platform Channels, and refactored the app layer into modular repository/use-case layers. Crashlytics-driven triage and a CI/CD release train kept stability high through launch.',
   ),
   FeaturedProject(
-    index: '02', title: 'DeyChop', role: 'Senior Engineer · Full-Stack',
-    desc: 'Food marketplace: Customer, Vendor, Rider + Admin on one shared Flutter/Dart core — migrated from React Native (Expo) without pausing delivery.',
+    index: '02',
+    title: 'DeyChop',
+    role: 'Senior Engineer · Full-Stack',
+    desc:
+        'Food marketplace: Customer, Vendor, Rider + Admin on one shared Flutter/Dart core — migrated from React Native (Expo) without pausing delivery.',
     video: 'assets/deychop/mobile_general_flow.mp4',
     stack: ['Flutter', 'Serverpod', 'PostgreSQL', 'Firebase', 'Paystack'],
     outcomes: ['4 apps, one core', 'RN to Flutter migration', 'Idempotent wallets'],
-    links: {'Customer (iOS)': 'https://apps.apple.com/us/app/deychop/id6754430367', 'Customer (Android)': 'https://play.google.com/store/apps/details?id=com.deychopuser.app'},
-    problem: 'Four disjoint apps, duplicated logic, fragile payments.',
-    solution: 'Unified cart, KYC onboarding, wallet escrow with confirmation codes, RBAC server-side, realtime dispatch.',
+    links: {
+      'Customer (iOS)': 'https://apps.apple.com/us/app/deychop/id6754430367',
+      'Customer (Android)':
+          'https://play.google.com/store/apps/details?id=com.deychopuser.app',
+    },
+    overview:
+        'DeyChop is a food marketplace with four role-based apps — Customer, Vendor, Rider and Admin — running on one shared Flutter/Dart core.',
+    challenge:
+        'The product had started life in React Native (Expo) with four disjoint apps, duplicated logic and fragile payments. The business could not pause delivery to fix it.',
+    solution:
+        'I led the migration to Flutter across the customer app and backoffice web while preserving feature parity, then built the backend-controlled transaction layer: idempotent wallets and payouts, escrow-style delivery payments, confirmation-code release and server-enforced RBAC.',
   ),
   FeaturedProject(
-    index: '03', title: 'Faadaakaa', role: 'Senior Engineer · Fintech',
-    desc: 'BNPL + wallet with Tx PIN flows, Paystack and reCAPTCHA — security decisions backend-enforced.',
+    index: '03',
+    title: 'Faadaakaa',
+    role: 'Senior Engineer · Fintech',
+    desc:
+        'BNPL + wallet with Tx PIN flows, Paystack and reCAPTCHA — security decisions backend-enforced.',
     video: 'assets/faadaakaa/mobile_homepage_flow.mp4',
     stack: ['Flutter', 'Spring Boot', 'PostgreSQL', 'Paystack'],
     outcomes: ['Wallet hardening', 'Idempotent payouts', 'Fraud prevention'],
     links: {},
-    problem: 'Money flows needed idempotency and abuse prevention.',
-    solution: 'Idempotent ledger, server-side auth, PIN + token verification, webhook reconciliation.',
+    overview:
+        'Faadaakaa is a BNPL and wallet product where sensitive money flows had to be trusted before anything else.',
+    challenge:
+        'Money movement needed idempotency and real abuse prevention — a single double-spend or spoofed request could cost real money.',
+    solution:
+        'I built transactional PIN flows, Paystack integration and reCAPTCHA-protected operations, with every security decision enforced on the server. An idempotent ledger and webhook reconciliation kept transaction state consistent end to end.',
   ),
 ];
