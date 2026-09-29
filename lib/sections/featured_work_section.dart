@@ -4,7 +4,7 @@ import 'package:my_portfolio/utils/site_config.dart';
 import 'package:my_portfolio/widgets/section_header.dart';
 import 'package:my_portfolio/sections/featured_data.dart';
 import 'package:my_portfolio/widgets/case_dialog.dart';
-import 'package:my_portfolio/widgets/featured_video.dart';
+import 'package:my_portfolio/widgets/featured_media.dart';
 
 class FeaturedWorkSection extends StatelessWidget {
   const FeaturedWorkSection({super.key});
@@ -36,14 +36,7 @@ class FeaturedWorkSection extends StatelessWidget {
 
   Widget _row(BuildContext ctx, FeaturedProject p, bool videoLeft,
       bool isMobile, bool light) {
-    final video = ClipRRect(
-      borderRadius: BorderRadius.circular(24),
-      child: Container(
-        color: light ? AppColors.panel : AppColors.surface,
-        child: AspectRatio(
-            aspectRatio: 9 / 14, child: FeaturedVideo(path: p.video)),
-      ),
-    );
+    final video = FeaturedMedia(project: p, light: light);
     final text = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -133,7 +126,7 @@ class FeaturedWorkSection extends StatelessWidget {
     );
     if (isMobile) {
       return Column(children: [
-        SizedBox(height: 420, child: video),
+        SizedBox(height: 480, child: video),
         const SizedBox(height: 24),
         text
       ]);

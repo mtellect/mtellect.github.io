@@ -14,8 +14,6 @@ class _Work {
 const _more = [
   _Work('Along', 'P2P logistics with realtime tracking.',
       'assets/along/mobile_create_tag_flow_add_address.mp4'),
-  _Work('StyledByEsther', 'Luxury fashion commerce.',
-      'assets/styledbyesther/web_website.mp4'),
   _Work('Gaamozi', 'On-demand delivery platform.',
       'assets/gaamozi/web_landing_page.png',
       isImage: true),
@@ -38,7 +36,7 @@ class ProjectsSection extends StatelessWidget {
               index: '03',
               eyebrow: 'Selected Work',
               title: 'Even more from the archive.',
-              subtitle: 'Beyond the three featured builds.'),
+              subtitle: 'Beyond the featured builds.'),
           const SizedBox(height: 36),
           LayoutBuilder(builder: (ctx, c) {
             final w = isMobile ? c.maxWidth : (c.maxWidth - 32) / 3;
