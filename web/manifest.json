@@ -1,11 +1,11 @@
 {
-    "name": "my_portfolio",
-    "short_name": "my_portfolio",
+    "name": "Maugost Okore — Mobile Application Architect",
+    "short_name": "Maugost Okore",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FAF9F6",
+    "theme_color": "#1B2F4A",
+    "description": "Maugost Okore — Mobile Application Architect & Engineering Lead. Flutter/Dart, native iOS/Android and AI-augmented end-to-end delivery.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

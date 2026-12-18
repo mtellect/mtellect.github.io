@@ -1,17 +1,37 @@
-# my_portfolio
+# Maugost Okore — Portfolio
 
-A new Flutter project.
+Personal portfolio for **Maugost Okore**, Mobile Application Architect & Engineering Lead — built with Flutter Web and published at [mtellect.github.io](https://mtellect.github.io/).
 
-## Getting Started
+## Highlights
 
-This project is a starting point for a Flutter application.
+- Flutter/Dart architecture, native iOS/Android depth (Swift/Kotlin), payments, identity/security and AI-augmented end-to-end delivery.
+- Case studies for Eyewa, DeyChop, Faadaakaa and StyledByEsther plus open-source/R&D work (Dart SDK Protector, Prism VTO Engine).
+- Content lives in `lib/utils/site_config.dart` and `lib/sections/featured_data.dart`.
+- CV source of truth: `web/resume.pdf` (also mirrored at `assets/Maugost_Okore_CV.pdf` and linked as `https://mtellect.github.io/resume.pdf`).
 
-A few resources to get you started if this is your first Flutter project:
+## Run locally
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+fvm flutter pub get
+fvm flutter run -d chrome
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Build
+
+```bash
+fvm flutter build web --release --base-href "/"
+```
+
+The GitHub Actions workflow in `.github/workflows/` builds and deploys `build/web` to GitHub Pages on pushes to `main`.
+
+## Structure
+
+```text
+lib/
+  main.dart                     app shell and section order
+  utils/site_config.dart        profile, links, services, testimonials, proof, principles
+  sections/                     hero, story, featured work, projects, experience, skills, contact
+  widgets/                      navbar, case-study dialog, media/video helpers
+assets/                         profile photo, CV mirror, project media
+web/                            index.html (meta/SEO), manifest, resume.pdf
+```

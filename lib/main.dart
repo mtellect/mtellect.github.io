@@ -27,15 +27,18 @@ class MyPortfolio extends StatelessWidget {
     final light = SiteConfig.useLightEditorial;
     final base = light ? Brightness.light : Brightness.dark;
     return MaterialApp(
-      title: 'Maugost Okore | Full-Stack Product Engineer',
+      title: 'Maugost Okore | Mobile Application Architect & Engineering Lead',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: base,
         scaffoldBackgroundColor: AppColors.bg(light),
-        textTheme: GoogleFonts.interTextTheme(ThemeData(brightness: base).textTheme).apply(
-          bodyColor: AppColors.ink(light),
-          displayColor: AppColors.ink(light),
-        ),
+        textTheme:
+            GoogleFonts.interTextTheme(
+              ThemeData(brightness: base).textTheme,
+            ).apply(
+              bodyColor: AppColors.ink(light),
+              displayColor: AppColors.ink(light),
+            ),
         colorScheme: ColorScheme.fromSeed(
           seedColor: AppColors.lightInk,
           brightness: base,
@@ -43,12 +46,12 @@ class MyPortfolio extends StatelessWidget {
         ),
         // Keep all default text/buttons black in light mode.
         textButtonTheme: TextButtonThemeData(
-          style: TextButton.styleFrom(
-              foregroundColor: AppColors.ink(light)),
+          style: TextButton.styleFrom(foregroundColor: AppColors.ink(light)),
         ),
         outlinedButtonTheme: OutlinedButtonThemeData(
           style: OutlinedButton.styleFrom(
-              foregroundColor: AppColors.ink(light)),
+            foregroundColor: AppColors.ink(light),
+          ),
         ),
         useMaterial3: true,
       ),
@@ -108,13 +111,27 @@ class _HomePageState extends State<HomePage> {
           Navbar(
             onNavTap: (index) {
               switch (index) {
-                case 0: _scrollToSection(_heroKey); break;
-                case 1: _scrollToSection(_storyKey); break;
-                case 2: _scrollToSection(_workKey); break;
-                case 3: _scrollToSection(_proofKey); break;
-                case 4: _scrollToSection(_servicesKey); break;
-                case 5: _scrollToSection(_testimonialsKey); break;
-                case 6: _scrollToSection(_contactKey); break;
+                case 0:
+                  _scrollToSection(_heroKey);
+                  break;
+                case 1:
+                  _scrollToSection(_storyKey);
+                  break;
+                case 2:
+                  _scrollToSection(_workKey);
+                  break;
+                case 3:
+                  _scrollToSection(_proofKey);
+                  break;
+                case 4:
+                  _scrollToSection(_servicesKey);
+                  break;
+                case 5:
+                  _scrollToSection(_testimonialsKey);
+                  break;
+                case 6:
+                  _scrollToSection(_contactKey);
+                  break;
               }
             },
           ),
@@ -134,7 +151,10 @@ class Footer extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 24),
       child: Column(
         children: [
-          Divider(color: light ? AppColors.lightLine : AppColors.surface, height: 1),
+          Divider(
+            color: light ? AppColors.lightLine : AppColors.surface,
+            height: 1,
+          ),
           const SizedBox(height: 24),
           Text(
             "© ${DateTime.now().year} Maugost Okore · ${SiteConfig.role} · Built with Flutter Web",

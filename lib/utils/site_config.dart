@@ -4,12 +4,16 @@ import 'package:flutter/material.dart';
 class SiteConfig {
   static const bool useLightEditorial = true;
 
-  static const String cvAssetPath =
-      'assets/Maugost_Okore_CV.pdf'; // generic FullStack CV (copied in)
+  static const String cvUrl = 'https://mtellect.github.io/resume.pdf';
   static const String calendlyUrl = 'https://calendly.com/ammaugost';
   static const String whatsappUrl = 'https://wa.me/2348143733836';
   static const String email = 'ammaugost@gmail.com';
   static const String githubUrl = 'https://github.com/mtellect';
+  static const String linkedinUrl = 'https://www.linkedin.com/in/maugost-okore';
+  static const String dartSdkProtectorUrl =
+      'https://github.com/mtellect/dart_sdk_protector';
+  static const String availabilityLine =
+      'Nigeria (UTC+1) · Remote-first · US/EU overlap-friendly · Open to full-time & contract roles';
 
   static const List<String> trustedBy = [
     'Eyewa',
@@ -20,13 +24,15 @@ class SiteConfig {
   ];
 
   // ── Story: who I am, in my own words. Edit here, the whole site follows. ──
-  static const String role = 'Full-Stack Product Engineer';
-  static const String heroHeadline = 'I build products from the board up.';
+  static const String role = 'Mobile Application Architect & Engineering Lead';
+  static const String heroHeadline =
+      'I architect mobile products — then ship them end to end.';
   static const String heroSub =
-      'Self-taught on Arduino and microcontrollers, now 12+ years shipping '
-      'production software end to end — Flutter and native mobile, Spring Boot '
-      'and Dart/Serverpod backends, and the web consoles that run them. I have '
-      'led teams of 10 and shipped apps to 500,000+ people.';
+      'Mobile Application Architect and Engineering Lead with 12+ years in '
+      'software and 8+ years in Flutter/Dart, built on production Swift/Kotlin '
+      'depth. I have led teams of 10 and shipped flagship apps to 500,000+ '
+      'people — owning architecture, native integrations, payments, '
+      'AI-accelerated delivery and the full-stack systems behind them.';
 
   // The origin arc: Arduino -> Android/IoT -> Flutter -> full-stack Dart.
   static const List<String> originStory = [
@@ -68,7 +74,8 @@ class SiteConfig {
     {
       'icon': 'clock',
       'title': '12+ years shipping',
-      'desc': 'Production products end to end, from first sketch to release train.',
+      'desc':
+          'Production products end to end, from first sketch to release train.',
     },
     {
       'icon': 'payment',
@@ -78,9 +85,9 @@ class SiteConfig {
     },
     {
       'icon': 'ai',
-      'title': 'AI-native workflow',
+      'title': 'AI-augmented delivery',
       'desc':
-          'Claude Code, Cursor and Copilot daily — every generated line reviewed before it ships.',
+          'Claude Code, Cursor and Copilot across implementation, tests, review and docs — with human ownership of architecture, security and release quality.',
     },
   ];
 
